@@ -1,0 +1,380 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookshop\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-24 19:12+0200\n"
+"PO-Revision-Date: 2026-11-24 19:30+0200\n"
+"Last-Translator: Bookshop Team\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: store/models.py:9
+msgid "Назва"
+msgstr "Name"
+
+#: store/models.py:13
+msgid "URL-ідентифікатор"
+msgstr "URL slug"
+
+#: store/models.py:18 store/models.py:50
+#: store/templates/store/book_detail.html:15
+#: store/templates/store/book_list.html:37
+#: store/templates/store/book_list.html:88
+msgid "Категорія"
+msgstr "Category"
+
+#: store/models.py:19
+msgid "Категорії"
+msgstr "Categories"
+
+#: store/models.py:27
+msgid "Назва книги"
+msgstr "Book title"
+
+#: store/models.py:31 store/templates/store/book_detail.html:12
+#: store/templates/store/book_list.html:76
+msgid "Автор"
+msgstr "Author"
+
+#: store/models.py:35 store/templates/store/book_detail.html:13
+#: store/templates/store/book_list.html:80
+#: store/templates/store/cart_detail.html:16
+msgid "Ціна"
+msgstr "Price"
+
+#: store/models.py:40 store/templates/store/book_detail.html:16
+msgid "Опис"
+msgstr "Description"
+
+#: store/models.py:43
+msgid "Кількість на складі"
+msgstr "Stock quantity"
+
+#: store/models.py:54 store/models.py:119
+msgid "Книга"
+msgstr "Book"
+
+#: store/models.py:55
+msgid "Книги"
+msgstr "Books"
+
+#: store/models.py:63
+msgid "Очікує оплати"
+msgstr "Pending payment"
+
+#: store/models.py:64
+msgid "Оплачено"
+msgstr "Paid"
+
+#: store/models.py:65
+msgid "Скасовано"
+msgstr "Cancelled"
+
+#: store/models.py:72 user_auth/models.py:14
+msgid "Користувач"
+msgstr "User"
+
+#: store/models.py:75 store/templates/store/order_create.html:31
+#: user_auth/forms.py:16 user_auth/models.py:9
+msgid "Електронна пошта"
+msgstr "Email address"
+
+#: store/models.py:78 store/templates/store/order_create.html:38
+msgid "Адреса доставки"
+msgstr "Delivery address"
+
+#: store/models.py:82
+msgid "Дата створення"
+msgstr "Creation date"
+
+#: store/models.py:86 store/templates/store/payment_success.html:14
+msgid "Статус"
+msgstr "Status"
+
+#: store/models.py:92
+msgid "Ідентифікатор платіжної сесії Stripe"
+msgstr "Stripe payment session ID"
+
+#: store/models.py:98 store/models.py:99 store/models.py:102
+#: store/models.py:113
+msgid "Замовлення"
+msgstr "Order"
+
+#: store/models.py:122
+msgid "Ціна на момент замовлення"
+msgstr "Price at the time of order"
+
+#: store/models.py:127 store/templates/store/cart_detail.html:17
+msgid "Кількість"
+msgstr "Quantity"
+
+#: store/models.py:132
+msgid "Позиція замовлення"
+msgstr "Order item"
+
+#: store/models.py:133
+msgid "Позиції замовлення"
+msgstr "Order items"
+
+#: store/templates/store/base.html:9 store/templates/store/base.html:21
+#: store/templates/store/book_confirm_delete.html:5
+#: store/templates/store/book_detail.html:5
+#: store/templates/store/book_form.html:5
+#: store/templates/store/book_list.html:5
+#: store/templates/store/cart_detail.html:5
+msgid "Книжковий магазин"
+msgstr "Bookshop"
+
+#: store/templates/store/base.html:27 store/templates/store/cart_detail.html:5
+msgid "Кошик"
+msgstr "Cart"
+
+#: store/templates/store/base.html:32
+msgid "Додати книгу"
+msgstr "Add a book"
+
+#: store/templates/store/book_confirm_delete.html:5
+msgid "Видалення книги"
+msgstr "Delete book"
+
+#: store/templates/store/book_confirm_delete.html:10
+msgid "Видалити книгу?"
+msgstr "Delete this book?"
+
+#: store/templates/store/book_confirm_delete.html:13
+msgid "Ви впевнені, що хочете видалити книгу"
+msgstr "Are you sure you want to delete the book"
+
+#: store/templates/store/book_confirm_delete.html:21
+msgid "Так, видалити"
+msgstr "Yes, delete"
+
+#: store/templates/store/book_confirm_delete.html:25
+#: store/templates/store/book_form.html:36
+msgid "Скасувати"
+msgstr "Cancel"
+
+#: store/templates/store/book_detail.html:14
+#: store/templates/store/book_list.html:84
+msgid "На складі"
+msgstr "In stock"
+
+#: store/templates/store/book_detail.html:21
+msgid "Додати до кошика"
+msgstr "Add to cart"
+
+#: store/templates/store/book_detail.html:26
+msgid "Назад до списку"
+msgstr "Back to book list"
+
+#: store/templates/store/book_detail.html:30
+msgid "Редагувати"
+msgstr "Edit"
+
+#: store/templates/store/book_detail.html:34
+#: store/templates/store/cart_detail.html:24
+msgid "Видалити"
+msgstr "Delete"
+
+#: store/templates/store/book_form.html:5
+#: store/templates/store/book_form.html:10
+msgid "Форма книги"
+msgstr "Book form"
+
+#: store/templates/store/book_form.html:32
+msgid "Зберегти книгу"
+msgstr "Save book"
+
+#: store/templates/store/book_list.html:5
+#: store/templates/store/book_list.html:8
+msgid "Список книг"
+msgstr "Book list"
+
+#: store/templates/store/book_list.html:12
+msgid "Фільтри книг"
+msgstr "Book filters"
+
+#: store/templates/store/book_list.html:17
+msgid "Мінімальна ціна"
+msgstr "Minimum price"
+
+#: store/templates/store/book_list.html:27
+msgid "Максимальна ціна"
+msgstr "Maximum price"
+
+#: store/templates/store/book_list.html:41
+msgid "Усі категорії"
+msgstr "All categories"
+
+#: store/templates/store/book_list.html:56
+msgid "Фільтрувати"
+msgstr "Filter"
+
+#: store/templates/store/book_list.html:61
+msgid "Скинути"
+msgstr "Reset"
+
+#: store/templates/store/book_list.html:93
+msgid "Детальніше"
+msgstr "More details"
+
+#: store/templates/store/book_list.html:101
+msgid "За заданими умовами книги не знайдено."
+msgstr "No books found matching the selected criteria."
+
+#: store/templates/store/book_list.html:108
+msgid "Пагінація"
+msgstr "Pagination"
+
+#: store/templates/store/book_list.html:114
+msgid "Попередня"
+msgstr "Previous"
+
+#: store/templates/store/book_list.html:127
+msgid "Наступна"
+msgstr "Next"
+
+#: store/templates/store/cart_detail.html:10
+msgid "Ваш кошик"
+msgstr "Your cart"
+
+#: store/templates/store/cart_detail.html:18
+msgid "Сума"
+msgstr "Subtotal"
+
+#: store/templates/store/cart_detail.html:29
+msgid "Ваш кошик порожній."
+msgstr "Your cart is empty."
+
+#: store/templates/store/cart_detail.html:34
+#: store/templates/store/order_create.html:22
+msgid "Загальна сума"
+msgstr "Total amount"
+
+#: store/templates/store/cart_detail.html:38
+msgid "Оформити замовлення"
+msgstr "Proceed to checkout"
+
+#: store/templates/store/cart_detail.html:43
+#: store/templates/store/payment_cancel.html:20
+#: store/templates/store/payment_success.html:17
+msgid "Повернутися до магазину"
+msgstr "Return to shop"
+
+#: store/templates/store/order_create.html:5
+#: store/templates/store/order_create.html:10
+msgid "Оформлення замовлення"
+msgstr "Checkout"
+
+#: store/templates/store/order_create.html:12
+#: store/templates/store/payment_cancel.html:13
+msgid "Ваше замовлення"
+msgstr "Your order"
+
+#: store/templates/store/order_create.html:44
+msgid "Підтвердити замовлення"
+msgstr "Confirm order"
+
+#: store/templates/store/order_create.html:48
+msgid "Назад до кошика"
+msgstr "Back to cart"
+
+#: store/templates/store/payment_cancel.html:5
+#: store/templates/store/payment_cancel.html:10
+msgid "Оплату скасовано"
+msgstr "Payment cancelled"
+
+#: store/templates/store/payment_cancel.html:14
+msgid "не було оплачено."
+msgstr "has not been paid."
+
+#: store/templates/store/payment_cancel.html:17
+msgid "Ви можете повернутися до магазину та спробувати ще раз."
+msgstr "You can return to the shop and try again."
+
+#: store/templates/store/payment_success.html:5
+msgid "Оплата успішна"
+msgstr "Payment successful"
+
+#: store/templates/store/payment_success.html:10
+msgid "Оплату успішно виконано!"
+msgstr "Payment completed successfully!"
+
+#: store/templates/store/payment_success.html:12
+msgid "Дякуємо за ваше замовлення!"
+msgstr "Thank you for your order!"
+
+#: store/templates/store/payment_success.html:13
+msgid "Номер замовлення"
+msgstr "Order number"
+
+#: user_auth/forms.py:11
+msgid "Ім’я користувача"
+msgstr "Username"
+
+#: user_auth/forms.py:21
+msgid "Пароль"
+msgstr "Password"
+
+#: user_auth/forms.py:26
+msgid "Підтвердження пароля"
+msgstr "Confirm password"
+
+#: user_auth/models.py:15
+msgid "Користувачі"
+msgstr "Users"
+
+#: user_auth/templates/user_auth/login.html:7
+msgid "Вхід"
+msgstr "Login"
+
+#: user_auth/templates/user_auth/login.html:10
+msgid "Вхід до акаунта"
+msgstr "Sign in to your account"
+
+#: user_auth/templates/user_auth/login.html:15
+#: user_auth/templates/user_auth/register.html:21
+msgid "Увійти"
+msgstr "Log in"
+
+#: user_auth/templates/user_auth/login.html:19
+msgid "Ще немає акаунта?"
+msgstr "Don't have an account yet?"
+
+#: user_auth/templates/user_auth/login.html:21
+#: user_auth/templates/user_auth/register.html:15
+msgid "Зареєструватися"
+msgstr "Sign up"
+
+#: user_auth/templates/user_auth/profile.html:7
+msgid "Профіль"
+msgstr "Profile"
+
+#: user_auth/templates/user_auth/profile.html:10
+msgid "Особистий кабінет"
+msgstr "My account"
+
+#: user_auth/templates/user_auth/profile.html:13
+msgid "Вітаємо"
+msgstr "Welcome"
+
+#: user_auth/templates/user_auth/profile.html:18
+msgid "Вийти"
+msgstr "Log out"
+
+#: user_auth/templates/user_auth/register.html:7
+msgid "Реєстрація"
+msgstr "Registration"
+
+#: user_auth/templates/user_auth/register.html:10
+msgid "Створення акаунта"
+msgstr "Create an account"
+
+#: user_auth/templates/user_auth/register.html:19
+msgid "Вже маєте акаунт?"
+msgstr "Already have an account?"

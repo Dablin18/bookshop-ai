@@ -1,0 +1,12 @@
+
+Django
+psycopg[binary]
+django-debug-toolbar
+redis
+stripe
+
+pytest
+pytest-django
+pytest-cov
+factory-boy
+pytest-asyncio

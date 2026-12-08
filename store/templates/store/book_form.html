@@ -1,0 +1,41 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Форма книги" %} — {% trans "Книжковий магазин" %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="mb-4">{% trans "Форма книги" %}</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="text-danger">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                {% trans "Зберегти книгу" %}
+            </button>
+
+            <a href="{% url 'store:book_list' %}" class="btn btn-secondary">
+                {% trans "Скасувати" %}
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Оформлення замовлення" %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="mb-4">{% trans "Оформлення замовлення" %}</h1>
+
+        <h4>{% trans "Ваше замовлення" %}</h4>
+
+        {% for item in cart %}
+            <div class="d-flex justify-content-between border-bottom py-2">
+                <span>{{ item.book.title }} × {{ item.quantity }}</span>
+                <span>{{ item.total_price }} грн</span>
+            </div>
+        {% endfor %}
+
+        <h5 class="mt-3">
+            {% trans "Загальна сума" %}: {{ cart.get_total_price }} грн
+        </h5>
+
+        <hr>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="email" class="form-label">{% trans "Електронна пошта" %}</label>
+                <input type="email" name="email" id="email"
+                       class="form-control"
+                       value="{{ request.user.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">{% trans "Адреса доставки" %}</label>
+                <input type="text" name="address" id="address"
+                       class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                {% trans "Підтвердити замовлення" %}
+            </button>
+
+            <a href="{% url 'store:cart_detail' %}" class="btn btn-secondary">
+                {% trans "Назад до кошика" %}
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

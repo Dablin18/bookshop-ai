@@ -1,0 +1,21 @@
+
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Профіль" %}</title>
+</head>
+<body>
+    <h1>{% trans "Особистий кабінет" %}</h1>
+
+    <p>
+        {% trans "Вітаємо" %}, {{ request.user.username }}!
+    </p>
+
+    <form method="post" action="{% url 'user_auth:logout' %}">
+        {% csrf_token %}
+        <button type="submit">{% trans "Вийти" %}</button>
+    </form>
+</body>
+</html>

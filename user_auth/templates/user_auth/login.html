@@ -1,0 +1,25 @@
+
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Вхід" %}</title>
+</head>
+<body>
+    <h1>{% trans "Вхід до акаунта" %}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% trans "Увійти" %}</button>
+    </form>
+
+    <p>
+        {% trans "Ще немає акаунта?" %}
+        <a href="{% url 'user_auth:register' %}">
+            {% trans "Зареєструватися" %}
+        </a>
+    </p>
+</body>
+</html>

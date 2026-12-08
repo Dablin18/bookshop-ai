@@ -1,0 +1,38 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ book.title }} — {% trans "Книжковий магазин" %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="card-title">{{ book.title }}</h1>
+
+        <p><strong>{% trans "Автор" %}:</strong> {{ book.author }}</p>
+        <p><strong>{% trans "Ціна" %}:</strong> {{ book.price }} грн</p>
+        <p><strong>{% trans "На складі" %}:</strong> {{ book.stock }}</p>
+        <p><strong>{% trans "Категорія" %}:</strong> {{ book.category }}</p>
+        <p><strong>{% trans "Опис" %}:</strong> {{ book.description }}</p>
+
+        <form action="{% url 'store:cart_add' book.id %}" method="post" class="mb-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                {% trans "Додати до кошика" %}
+            </button>
+        </form>
+
+        <a href="{% url 'store:book_list' %}" class="btn btn-secondary">
+            {% trans "Назад до списку" %}
+        </a>
+
+        <a href="{% url 'store:book_update' book.pk %}" class="btn btn-warning">
+            {% trans "Редагувати" %}
+        </a>
+
+        <a href="{% url 'store:book_delete' book.pk %}" class="btn btn-danger">
+            {% trans "Видалити" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

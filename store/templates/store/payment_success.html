@@ -1,0 +1,21 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Оплата успішна" %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body text-center">
+        <h1 class="text-success">{% trans "Оплату успішно виконано!" %}</h1>
+
+        <p class="mt-3">{% trans "Дякуємо за ваше замовлення!" %}</p>
+        <p>{% trans "Номер замовлення" %}: {{ order.id }}</p>
+        <p>{% trans "Статус" %}: {{ order.get_status_display }}</p>
+
+        <a href="{% url 'store:book_list' %}" class="btn btn-primary mt-3">
+            {% trans "Повернутися до магазину" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

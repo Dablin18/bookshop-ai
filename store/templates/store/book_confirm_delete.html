@@ -1,0 +1,30 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Видалення книги" %} — {% trans "Книжковий магазин" %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="text-danger mb-3">{% trans "Видалити книгу?" %}</h1>
+
+        <p>
+            {% trans "Ви впевнені, що хочете видалити книгу" %}
+            <strong>{{ book.title }}</strong>?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn btn-danger">
+                {% trans "Так, видалити" %}
+            </button>
+
+            <a href="{% url 'store:book_detail' book.pk %}" class="btn btn-secondary">
+                {% trans "Скасувати" %}
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+
+{% extends "store/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Список книг" %} — {% trans "Книжковий магазин" %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% trans "Список книг" %}</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title mb-3">{% trans "Фільтри книг" %}</h5>
+
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label for="min_price" class="form-label">
+                    {% trans "Мінімальна ціна" %}
+                </label>
+                <input type="number" step="0.01" min="0"
+                       name="min_price" id="min_price"
+                       class="form-control"
+                       value="{{ request.GET.min_price }}">
+            </div>
+
+            <div class="col-md-3">
+                <label for="max_price" class="form-label">
+                    {% trans "Максимальна ціна" %}
+                </label>
+                <input type="number" step="0.01" min="0"
+                       name="max_price" id="max_price"
+                       class="form-control"
+                       value="{{ request.GET.max_price }}">
+            </div>
+
+            <div class="col-md-3">
+                <label for="category" class="form-label">
+                    {% trans "Категорія" %}
+                </label>
+
+                <select name="category" id="category" class="form-select">
+                    <option value="">{% trans "Усі категорії" %}</option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if request.GET.category == category.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary">
+                    {% trans "Фільтрувати" %}
+                </button>
+
+                <a href="{% url 'store:book_list' %}"
+                   class="btn btn-secondary">
+                    {% trans "Скинути" %}
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for book in books %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5>
+
+                    <p class="text-muted mb-2">
+                        {% trans "Автор" %}: {{ book.author }}
+                    </p>
+
+                    <p class="card-text">
+                        {% trans "Ціна" %}: {{ book.price }} грн
+                    </p>
+
+                    <p class="card-text">
+                        {% trans "На складі" %}: {{ book.stock }}
+                    </p>
+
+                    <p class="card-text">
+                        {% trans "Категорія" %}: {{ book.category }}
+                    </p>
+
+                    <a href="{% url 'store:book_detail' book.pk %}"
+                       class="btn btn-primary">
+                        {% trans "Детальніше" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                {% trans "За заданими умовами книги не знайдено." %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% if is_paginated %}
+    <nav class="mt-4" aria-label="{% trans 'Пагінація' %}">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?{% if request.GET.min_price %}min_price={{ request.GET.min_price|urlencode }}&{% endif %}{% if request.GET.max_price %}max_price={{ request.GET.max_price|urlencode }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                        {% trans "Попередня" %}
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">{{ page_obj.number }}</span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?{% if request.GET.min_price %}min_price={{ request.GET.min_price|urlencode }}&{% endif %}{% if request.GET.max_price %}max_price={{ request.GET.max_price|urlencode }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">
+                        {% trans "Наступна" %}
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+
+{% endblock %}
